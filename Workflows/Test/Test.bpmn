@@ -4,7 +4,7 @@
     <open-bpmn:auto-align />
   </bpmn:extensionElements>
   <bpmn:process id="Test" name="Test" processType="Public" isExecutable="true">
-    <bpmn:documentation id="documentation_0fYdXw" />
+    <bpmn:documentation id="documentation_0fYdXw">A quick check that an installation works. It asks for a question, repeats it back from a script, and loops until the user has no more questions.</bpmn:documentation>
     <bpmn:extensionElements>
       <spiffworkflow:properties>
         <spiffworkflow:property name="mcpServerConfig" />
@@ -31,26 +31,13 @@
     <bpmn:userTask id="Continue" name="Continue">
       <bpmn:extensionElements>
         <spiffworkflow:properties>
-          <spiffworkflow:property name="formJsonSchema" value="{&#10;  &#34;schema&#34;: {&#10;    &#34;type&#34;: &#34;object&#34;,&#10;    &#34;title&#34;: &#34;Continue?&#34;,&#10;    &#34;properties&#34;: {&#10;      &#34;More&#34;: {&#10;        &#34;title&#34;: &#34;More?&#34;,&#10;        &#34;type&#34;: &#34;boolean&#34;,&#10;        &#34;default&#34;: false,&#10;        &#34;description&#34;: &#34;Check if you want to ask another question&#34;&#10;      }&#10;    },&#10;    &#34;dependencies&#34;: {},&#10;    &#34;required&#34;: []&#10;  },&#10;  &#34;uiSchema&#34;: {&#10;    &#34;ui:order&#34;: [&#10;      &#34;More&#34;&#10;    ]&#10;  }&#10;}" />
+          <spiffworkflow:property name="formJsonSchema" value="{&#10;  &#34;schema&#34;: {&#10;    &#34;type&#34;: &#34;object&#34;,&#10;    &#34;title&#34;: &#34;Continue?&#34;,&#10;    &#34;properties&#34;: {&#10;      &#34;More&#34;: {&#10;        &#34;title&#34;: &#34;More?&#34;,&#10;        &#34;type&#34;: &#34;boolean&#34;,&#10;        &#34;default&#34;: false,&#10;        &#34;description&#34;: &#34;Check if you want to ask another question&#34;&#10;      }&#10;    },&#10;    &#34;dependencies&#34;: {},&#10;    &#34;required&#34;: []&#10;  },&#10;  &#34;uiSchema&#34;: {&#10;    &#34;ui:order&#34;: [&#10;      &#34;More&#34;,&#10;      &#34;*&#34;&#10;    ]&#10;  }&#10;}" />
         </spiffworkflow:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1ykf8qu</bpmn:incoming>
       <bpmn:outgoing>Flow_09xprlf</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:scriptTask id="ProcessAnswer" name="ProcessAnswer">
-      <bpmn:extensionElements>
-        <spiffworkflow:serviceTaskOperator id="a2a/LLMAgent">
-          <spiffworkflow:parameters>
-            <spiffworkflow:parameter id="model" type="string" />
-            <spiffworkflow:parameter id="instruction" type="string" value="You are a helpful assistant that can answer any questions" />
-            <spiffworkflow:parameter id="question" type="string" />
-            <spiffworkflow:parameter id="input_schema" type="string" />
-            <spiffworkflow:parameter id="output_schema" type="string" />
-            <spiffworkflow:parameter id="output_key" type="string" />
-            <spiffworkflow:parameter id="tools" type="string" />
-          </spiffworkflow:parameters>
-        </spiffworkflow:serviceTaskOperator>
-      </bpmn:extensionElements>
       <bpmn:incoming>Flow_131ntz1</bpmn:incoming>
       <bpmn:outgoing>Flow_1ykf8qu</bpmn:outgoing>
       <bpmn:script>answer= str(formData)</bpmn:script>
@@ -58,7 +45,7 @@
     <bpmn:userTask id="Query" name="Query">
       <bpmn:extensionElements>
         <spiffworkflow:properties>
-          <spiffworkflow:property name="formJsonSchema" value="{&#10;  &#34;schema&#34;: {&#10;    &#34;type&#34;: &#34;object&#34;,&#10;    &#34;title&#34;: &#34;Query&#34;,&#10;    &#34;description&#34;: &#34;Enter question to ask&#34;,&#10;    &#34;properties&#34;: {&#10;      &#34;query&#34;: {&#10;        &#34;title&#34;: &#34;Query&#34;,&#10;        &#34;type&#34;: &#34;string&#34;,&#10;        &#34;description&#34;: &#34;Enter the query about workflows&#34;,&#10;        &#34;default&#34;: &#34;What workflows are available&#34;&#10;      }&#10;    },&#10;    &#34;dependencies&#34;: {},&#10;    &#34;required&#34;: []&#10;  },&#10;  &#34;uiSchema&#34;: {&#10;    &#34;ui:order&#34;: [&#10;      &#34;query&#34;&#10;    ]&#10;  }&#10;}" />
+          <spiffworkflow:property name="formJsonSchema" value="{&#10;  &#34;schema&#34;: {&#10;    &#34;type&#34;: &#34;object&#34;,&#10;    &#34;title&#34;: &#34;Query&#34;,&#10;    &#34;description&#34;: &#34;Enter question to ask&#34;,&#10;    &#34;properties&#34;: {&#10;      &#34;query&#34;: {&#10;        &#34;title&#34;: &#34;Query&#34;,&#10;        &#34;type&#34;: &#34;string&#34;,&#10;        &#34;description&#34;: &#34;Enter the query about workflows&#34;,&#10;        &#34;default&#34;: &#34;What workflows are available&#34;&#10;      }&#10;    },&#10;    &#34;dependencies&#34;: {},&#10;    &#34;required&#34;: []&#10;  },&#10;  &#34;uiSchema&#34;: {&#10;    &#34;ui:order&#34;: [&#10;      &#34;query&#34;,&#10;      &#34;*&#34;&#10;    ]&#10;  }&#10;}" />
         </spiffworkflow:properties>
         <spiffworkflow:postScript>formData.get('more')</spiffworkflow:postScript>
       </bpmn:extensionElements>

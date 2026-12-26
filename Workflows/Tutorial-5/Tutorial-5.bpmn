@@ -14,7 +14,7 @@ It is the latter modularization topic we want to introduce in this tutorial. Thi
     <bpmn:participant id="Main" name="Main" processRef="__main__" />
   </bpmn:collaboration>
   <bpmn:process id="subWorkflow" name="subWorkflow" processType="Public" isExecutable="true">
-    <bpmn:documentation id="documentation_yFT0fw" />
+    <bpmn:documentation id="documentation_yFT0fw">The sub-workflow that __main__'s Call Activity runs. It shares the caller's task data, so it reads the caller's formData and leaves its answer there. It isn't meant to run on its own.</bpmn:documentation>
     <bpmn:extensionElements>
       <spiffworkflow:properties />
     </bpmn:extensionElements>
@@ -33,6 +33,7 @@ It is the latter modularization topic we want to introduce in this tutorial. Thi
     </bpmn:scriptTask>
   </bpmn:process>
   <bpmn:process id="__main__" name="__main__">
+    <bpmn:documentation>Asks the user for some text, then runs the subWorkflow process on the same canvas with a Call Activity, which adds an answer to the task data.</bpmn:documentation>
     <bpmn:startEvent id="StartMain" name="StartMain">
       <bpmn:outgoing>Flow_15k6erz</bpmn:outgoing>
     </bpmn:startEvent>
@@ -42,7 +43,7 @@ It is the latter modularization topic we want to introduce in this tutorial. Thi
     <bpmn:userTask id="UserForm" name="UserForm">
       <bpmn:extensionElements>
         <spiffworkflow:properties>
-          <spiffworkflow:property name="formJsonSchema" value="{&#10;  &#34;schema&#34;: {&#10;    &#34;type&#34;: &#34;object&#34;,&#10;    &#34;properties&#34;: {&#10;      &#34;query&#34;: {&#10;        &#34;title&#34;: &#34;Query&#34;,&#10;        &#34;type&#34;: &#34;string&#34;,&#10;        &#34;description&#34;: &#34;Enter a query that you want the LLM to answer using its tools&#34;&#10;      }&#10;    },&#10;    &#34;dependencies&#34;: {},&#10;    &#34;required&#34;: []&#10;  },&#10;  &#34;uiSchema&#34;: {&#10;    &#34;ui:order&#34;: [&#10;      &#34;query&#34;&#10;    ]&#10;  }&#10;}" />
+          <spiffworkflow:property name="formJsonSchema" value="{&#10;  &#34;schema&#34;: {&#10;    &#34;type&#34;: &#34;object&#34;,&#10;    &#34;properties&#34;: {&#10;      &#34;query&#34;: {&#10;        &#34;title&#34;: &#34;Query&#34;,&#10;        &#34;type&#34;: &#34;string&#34;,&#10;        &#34;description&#34;: &#34;Enter any text: the sub-workflow repeats it back&#34;&#10;      }&#10;    },&#10;    &#34;dependencies&#34;: {},&#10;    &#34;required&#34;: []&#10;  },&#10;  &#34;uiSchema&#34;: {&#10;    &#34;ui:order&#34;: [&#10;      &#34;query&#34;,&#10;      &#34;*&#34;&#10;    ]&#10;  }&#10;}" />
         </spiffworkflow:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_15k6erz</bpmn:incoming>
@@ -52,15 +53,6 @@ It is the latter modularization topic we want to introduce in this tutorial. Thi
       <bpmn:incoming>Flow_16gbm67</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:callActivity id="CallSubWorkflow" name="CallSubWorkflow" calledElement="subWorkflow">
-      <bpmn:extensionElements>
-        <spiffworkflow:serviceTaskOperator id="adk/WorkflowAgent">
-          <spiffworkflow:parameters>
-            <spiffworkflow:parameter id="workflow" type="string" value="#subWorkflow" />
-            <spiffworkflow:parameter id="workflowMode" type="string" />
-            <spiffworkflow:parameter id="workflowParams" type="string" />
-          </spiffworkflow:parameters>
-        </spiffworkflow:serviceTaskOperator>
-      </bpmn:extensionElements>
       <bpmn:incoming>Flow_0e67u93</bpmn:incoming>
       <bpmn:outgoing>Flow_16gbm67</bpmn:outgoing>
     </bpmn:callActivity>

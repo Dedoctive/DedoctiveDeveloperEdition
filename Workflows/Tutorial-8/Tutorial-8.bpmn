@@ -22,7 +22,7 @@ The advantage of the LLM-generated UserForms is that they will adapt to prior ci
 title="my title"
 missing= "Missing"</spiffworkflow:preScript>
         <spiffworkflow:properties>
-          <spiffworkflow:property name="formJsonSchema" value="{&#10;  &#34;schema&#34;: {&#10;    &#34;type&#34;: &#34;object&#34;,&#10;    &#34;title&#34;: &#34;Autopopulate {{title}} Test&#34;,&#10;    &#34;properties&#34;: {&#10;      &#34;listElement&#34;: {&#10;        &#34;enum&#34;: [&#10;          &#34;{{list}}&#34;&#10;        ],&#10;        &#34;title&#34;: &#34;List {{missing}} Element&#34;,&#10;        &#34;type&#34;: &#34;string&#34;&#10;      }&#10;    },&#10;    &#34;dependencies&#34;: {},&#10;    &#34;required&#34;: []&#10;  },&#10;  &#34;uiSchema&#34;: {&#10;    &#34;ui:order&#34;: [&#10;      &#34;listElement&#34;&#10;    ]&#10;  }&#10;}" />
+          <spiffworkflow:property name="formJsonSchema" value="{&#10;  &#34;schema&#34;: {&#10;    &#34;type&#34;: &#34;object&#34;,&#10;    &#34;title&#34;: &#34;Autopopulate {{title}} Test&#34;,&#10;    &#34;properties&#34;: {&#10;      &#34;listElement&#34;: {&#10;        &#34;enum&#34;: [&#10;          &#34;{{list}}&#34;&#10;        ],&#10;        &#34;title&#34;: &#34;List {{missing}} Element&#34;,&#10;        &#34;type&#34;: &#34;string&#34;&#10;      }&#10;    },&#10;    &#34;dependencies&#34;: {},&#10;    &#34;required&#34;: []&#10;  },&#10;  &#34;uiSchema&#34;: {&#10;    &#34;ui:order&#34;: [&#10;      &#34;listElement&#34;,&#10;      &#34;*&#34;&#10;    ]&#10;  }&#10;}" />
         </spiffworkflow:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1os6owq</bpmn:incoming>
