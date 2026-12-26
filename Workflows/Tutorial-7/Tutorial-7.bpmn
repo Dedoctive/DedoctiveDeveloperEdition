@@ -30,10 +30,11 @@ Therefore in this tutorial we show how an existing DedoctiveDeduction LLMAgent c
           <spiffworkflow:parameters />
         </spiffworkflow:serviceTaskOperator>
         <spiffworkflow:properties>
-          <spiffworkflow:property name="llmAgentParams" value="{&#10;  &#34;model&#34;: &#34;openai/gpt-4.1-mini&#34;,&#10;  &#34;instruction&#34;: &#34;You are a helpful assistant that can answer any questions.\nIf no user input is provided don&#39;t call any tools, just generate a form using the JSON schema form standard which the user can then enter data into.\nIf a user form is provided, answer the user&#39;s questions, using the provided tools if necessary. Always embed your answer within another form in the &#39;description&#39; section at the top level which will be presented to the user. \n\nWhenever you generate a form, always provide a checkbox with the value &#39;quit&#39; that the user can select instead of asking a question.&#34;,&#10;  &#34;tools&#34;: [&#10;    &#34;deepwiki_read_wiki_structure&#34;,&#10;    &#34;deepwiki_read_wiki_contents&#34;,&#10;    &#34;deepwiki_ask_question&#34;&#10;  ]&#10;}" />
+          <spiffworkflow:property name="llmAgentParams" value="{&#10;  &#34;model&#34;: &#34;@agent.standard&#34;,&#10;  &#34;instruction&#34;: &#34;You are a helpful assistant that can answer any questions.\nIf no user input is provided don&#39;t call any tools, just generate a form using the JSON schema form standard which the user can then enter data into.\nIf a user form is provided, answer the user&#39;s questions, using the provided tools if necessary. Always give your answer in another form, as the schema&#39;s own top-level &#39;description&#39; (beside &#39;type&#39; and &#39;properties&#39;, not as one of the fields), which will be presented to the user. \n\nEvery form you generate must have a text field named &#39;question&#39; for the user&#39;s next question, and a checkbox the user can select to stop instead: a boolean property named &#39;quit&#39;, with a default of false and no &#39;const&#39;.\n\nReply with only the JSON of the form: no code fences, and nothing before or after it.&#34;,&#10;  &#34;tools&#34;: [&#10;    &#34;deepwiki_read_wiki_structure&#34;,&#10;    &#34;deepwiki_read_wiki_contents&#34;,&#10;    &#34;deepwiki_ask_wiki_question&#34;&#10;  ]&#10;}" />
         </spiffworkflow:properties>
         <spiffworkflow:postScript>try:
-  jsonForm = json.loads(llmResponse[-1])
+  reply = llmResponse[-1]
+  jsonForm = json.JSONDecoder().raw_decode(reply[reply.index("{"):])[0]
 except:
   jsonForm = None</spiffworkflow:postScript>
       </bpmn:extensionElements>

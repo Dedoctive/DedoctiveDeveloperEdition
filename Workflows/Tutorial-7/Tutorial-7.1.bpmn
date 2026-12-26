@@ -22,7 +22,7 @@
     <bpmn:userTask id="UserInput" name="User Input">
       <bpmn:extensionElements>
         <spiffworkflow:properties>
-          <spiffworkflow:property name="formJsonSchema" value="{&#10;  &#34;schema&#34;: {&#10;    &#34;type&#34;: &#34;object&#34;,&#10;    &#34;properties&#34;: {&#10;      &#34;query&#34;: {&#10;        &#34;title&#34;: &#34;User Query&#34;,&#10;        &#34;type&#34;: &#34;string&#34;,&#10;        &#34;default&#34;: &#34;Run the simple workflow which asks for a user input form&#34;&#10;      }&#10;    },&#10;    &#34;dependencies&#34;: {},&#10;    &#34;required&#34;: []&#10;  },&#10;  &#34;uiSchema&#34;: {&#10;    &#34;ui:order&#34;: [&#10;      &#34;query&#34;&#10;    ]&#10;  }&#10;}" />
+          <spiffworkflow:property name="formJsonSchema" value="{&#10;  &#34;schema&#34;: {&#10;    &#34;type&#34;: &#34;object&#34;,&#10;    &#34;properties&#34;: {&#10;      &#34;query&#34;: {&#10;        &#34;title&#34;: &#34;User Query&#34;,&#10;        &#34;type&#34;: &#34;string&#34;,&#10;        &#34;default&#34;: &#34;Run the tutorial that adds a data entry form and uses its values in a script&#34;&#10;      }&#10;    },&#10;    &#34;dependencies&#34;: {},&#10;    &#34;required&#34;: []&#10;  },&#10;  &#34;uiSchema&#34;: {&#10;    &#34;ui:order&#34;: [&#10;      &#34;query&#34;,&#10;      &#34;*&#34;&#10;    ]&#10;  }&#10;}" />
         </spiffworkflow:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0btwj8h</bpmn:incoming>
@@ -34,7 +34,7 @@
           <spiffworkflow:parameters />
         </spiffworkflow:serviceTaskOperator>
         <spiffworkflow:properties>
-          <spiffworkflow:property name="llmAgentParams" value="{&#10;  &#34;model&#34;: &#34;openai/gpt-4.1-mini&#34;,&#10;  &#34;instruction&#34;: &#34;A user will request to run a workflow, use the getWorkflows tool to get the available workflows and then output just the name of the workflow the user described. Don&#39;t prepend it with &#39;The name of the workflow is...&#39; or anything like that, just output the name of the workflow. e.g. &#39;Tutorial-2&#39;&#34;,&#10;  &#34;tools&#34;: [&#10;    &#34;builtin_getWorkflows&#34;&#10;  ]&#10;}" />
+          <spiffworkflow:property name="llmAgentParams" value="{&#10;  &#34;model&#34;: &#34;@agent.standard&#34;,&#10;  &#34;instruction&#34;: &#34;A user will request to run a workflow, use the getWorkflows tool to get the available workflows and then output just the name of the workflow the user described. Don&#39;t prepend it with &#39;The name of the workflow is...&#39; or anything like that, just output the name of the workflow. e.g. &#39;Tutorial-2&#39;&#34;,&#10;  &#34;tools&#34;: [&#10;    &#34;builtin_getWorkflows&#34;&#10;  ]&#10;}" />
         </spiffworkflow:properties>
         <spiffworkflow:postScript>workflowName = llmResponse[-1]</spiffworkflow:postScript>
       </bpmn:extensionElements>

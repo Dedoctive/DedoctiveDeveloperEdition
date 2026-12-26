@@ -15,6 +15,7 @@ Therefore in this tutorial we show how an existing DedoctiveDeduction workflow c
     <bpmn:participant id="Main" name="Main" processRef="tutorial-6" />
   </bpmn:collaboration>
   <bpmn:process id="tutorial-6" name="tutorial-6">
+    <bpmn:documentation>Asks the user for some text, then runs Tutorial-2, a separate workflow, with a WorkflowAgent service task. The text is passed as workflowInput, and what Tutorial-2 returns is kept in workflowResponse.</bpmn:documentation>
     <bpmn:startEvent id="StartMain" name="StartMain">
       <bpmn:outgoing>Flow_15k6erz</bpmn:outgoing>
     </bpmn:startEvent>
@@ -23,7 +24,7 @@ Therefore in this tutorial we show how an existing DedoctiveDeduction workflow c
     <bpmn:userTask id="UserForm" name="UserForm">
       <bpmn:extensionElements>
         <spiffworkflow:properties>
-          <spiffworkflow:property name="formJsonSchema" value="{&#10;  &#34;schema&#34;: {&#10;    &#34;type&#34;: &#34;object&#34;,&#10;    &#34;properties&#34;: {&#10;      &#34;query&#34;: {&#10;        &#34;title&#34;: &#34;Query&#34;,&#10;        &#34;type&#34;: &#34;string&#34;,&#10;        &#34;description&#34;: &#34;Enter a query&#34;,&#10;        &#34;default&#34;: &#34;Test query 123&#34;&#10;      }&#10;    },&#10;    &#34;dependencies&#34;: {},&#10;    &#34;required&#34;: []&#10;  },&#10;  &#34;uiSchema&#34;: {&#10;    &#34;ui:order&#34;: [&#10;      &#34;query&#34;&#10;    ]&#10;  }&#10;}" />
+          <spiffworkflow:property name="formJsonSchema" value="{&#10;  &#34;schema&#34;: {&#10;    &#34;type&#34;: &#34;object&#34;,&#10;    &#34;properties&#34;: {&#10;      &#34;query&#34;: {&#10;        &#34;title&#34;: &#34;Query&#34;,&#10;        &#34;type&#34;: &#34;string&#34;,&#10;        &#34;description&#34;: &#34;Enter a query&#34;,&#10;        &#34;default&#34;: &#34;Test query 123&#34;&#10;      }&#10;    },&#10;    &#34;dependencies&#34;: {},&#10;    &#34;required&#34;: []&#10;  },&#10;  &#34;uiSchema&#34;: {&#10;    &#34;ui:order&#34;: [&#10;      &#34;query&#34;,&#10;      &#34;*&#34;&#10;    ]&#10;  }&#10;}" />
         </spiffworkflow:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_15k6erz</bpmn:incoming>
@@ -39,7 +40,7 @@ Therefore in this tutorial we show how an existing DedoctiveDeduction workflow c
           <spiffworkflow:parameters />
         </spiffworkflow:serviceTaskOperator>
         <spiffworkflow:properties>
-          <spiffworkflow:property name="workflowAgentParams" value="{&#10;  &#34;workflowValue&#34;: &#34;Tutorial-2&#34;,&#10;  &#34;workflowInput&#34;: {&#10;    &#34;superFormData&#34;: &#34;{{formData.query}}&#34;&#10;  }&#10;}" />
+          <spiffworkflow:property name="workflowAgentParams" value="{&#10;  &#34;workflowValue&#34;: &#34;Tutorial-2&#34;,&#10;  &#34;workflowInput&#34;: {&#10;    &#34;superFormData&#34;: &#34;{{formData.get(&#39;query&#39;, &#39;&#39;)}}&#34;&#10;  }&#10;}" />
         </spiffworkflow:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0e67u93</bpmn:incoming>
