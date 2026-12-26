@@ -58,6 +58,7 @@ docker run `
   --env API_KEYS="$($env:API_KEYS)" `
   --env LOG_LEVEL=ERROR `
   --env DEDUCTION_PATH=/deduction `
+  --env DEDUCTION_FOLDER_FALLBACK=false `
   --env IGNORE_WARNINGS=true `
   --volume "./Workflows:/deduction" `
   -p 4000:4000 `

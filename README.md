@@ -61,11 +61,13 @@ Dedoctive is a hybrid workflow environment that combines the predictability of B
         -  ROOT_USER= myname@whereever.com
         -  API_KEYS = {'gemini/gemini-2.0-flash':'xyz','openai/gpt-4.1-mini':'abc' }
         -  DEDUCTION_PATH = /deduction
+        -  DEDUCTION_FOLDER_FALLBACK = false
 
 ## Usage
 - Once the docker container is running navigate to http://localhost:4000 in your browser
 - You will need to login using a google account with the email you defined previously as ROOT_USER in the .env file
 - If you create and save a new workflow, it is recommended to save it in the Workflows directory to avoid unexpected behaviour when referencing a workflow from within a workflow
+- With `DEDUCTION_FOLDER_FALLBACK=false`, only applications published to the container's own application store are listed and run. A workflow in the Workflows directory still runs from Designer, which sends its files with the run; publish it from Designer to list and run it anywhere else
 - If you started via DockerDesktop:
     - Navigate to the running container with Dockerdesktop and 'stop' or 'start' the container
 - If you used startup scripts:
