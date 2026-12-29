@@ -10,6 +10,9 @@
 
 ##
 
+> [!IMPORTANT]
+> **The Developer Edition can't be downloaded at the moment.** We have withdrawn its Docker image, so the setup steps below won't work. A new version is on its way, and we'll update this page when it's ready.
+
 Dedoctive is a hybrid workflow environment that combines the predictability of BPMN with the adaptability of Agentic AI. While traditional BPMN systems offer simple, fixed processes, they often lack flexibility. Conversely, Agentic AI can solve problems independently using various tools but can be unpredictable and may lack the ability to request user input mid-process.
 
 #### Dedoctive combines these approaches, allowing for:
