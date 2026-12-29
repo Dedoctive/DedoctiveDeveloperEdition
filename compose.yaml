@@ -1,0 +1,20 @@
+# Starts the Dedoctive Developer Edition: docker compose up -d --wait. Its settings are in .env (see README.md)
+name: dedoctive
+services:
+  dedoctive:
+    image: dedoctive/dedoctive-developer-edition:latest
+    container_name: dedoctive
+    env_file: .env
+    environment:
+      DESIGNER_URL: ${DESIGNER_URL:-http://localhost:${DESIGNER_PORT:-4000}}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:${UI_PORT:-3000}}
+    # 127.0.0.1 keeps them to this computer. Without sign-in, anyone who can reach these ports is the admin
+    ports:
+      - "127.0.0.1:${DESIGNER_PORT:-4000}:4000"
+      - "127.0.0.1:${UI_PORT:-3000}:3000"
+    volumes:
+      - dedoctive-data:/data
+      - ./Workflows:/workflows:ro
+volumes:
+  dedoctive-data:
+    name: dedoctive-data
