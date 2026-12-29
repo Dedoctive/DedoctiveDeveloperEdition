@@ -45,7 +45,7 @@ It runs in development mode, with these limits:
 | Workflows you publish from Designer | Only you can run them |
 | Each version | Starts new runs for about six months, then needs updating. The apps show the last day |
 
-A licence key lifts these limits on the same installation and keeps your work. Ask for one at [dedoctive.ai](https://dedoctive.ai/). [LICENSE.txt](LICENSE.txt) says what you may use the Developer Edition for.
+A licence key lifts these limits on the same installation and keeps your work. [Ask us for one](https://dedoctive.ai/enquire/). [LICENSE.txt](LICENSE.txt) says what you may use the Developer Edition for.
 
 ## Before you start
 
