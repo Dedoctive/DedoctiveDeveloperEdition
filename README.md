@@ -59,7 +59,7 @@ The steps are the same on Windows, Mac and Linux.
 1. Download this repository: choose **Code**, then **Download ZIP**, and unzip it. Or run `git clone https://github.com/Dedoctive/DedoctiveDeveloperEdition.git`.
 2. In its folder, copy `.env.template` to a new file named `.env`.
 3. Read [LICENSE.txt](LICENSE.txt). If you accept it, set `ACCEPT_LICENSE=yes` in `.env`.
-4. Add your API keys to `.env`, on one line: `API_KEYS={'anthropic':'your-key'}`. The other providers are `openai`, `gemini` and `mistral`. Or leave it empty, and enter them later in Dedoctive UI: from the account menu choose **Admin**, then **Provider keys**. If you add a key there that isn't Anthropic's, also select its provider under **Profiles**, and choose **Use this profile**.
+4. Add your API keys to `.env`, on one line: `API_KEYS={'anthropic':'your-key'}`. The other providers are `openai`, `gemini` and `mistral`. Or leave it empty: the first time you run a workflow with an AI step, Designer asks for your key, tests it and uses that provider's models. You can change your keys in Dedoctive UI: from the account menu choose **Admin**, then **Provider keys**. If you add a second provider's key, select it under **Profiles** and choose **Use this profile** to use its models instead.
 5. Open a terminal in the folder and run:
 
    ```
