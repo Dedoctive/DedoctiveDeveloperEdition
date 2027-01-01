@@ -25,7 +25,8 @@ Dedoctive is a hybrid workflow environment that combines the predictability of B
 </p>
 
 ### Links
-- [Setup and tutorial videos](https://www.youtube.com/playlist?list=PLIqRgfm8ie6vtgXVbMGYLA4xRyeowNTYu)
+- [Demo videos](https://www.youtube.com/playlist?list=PLIqRgfm8ie6v1riiHlh_-Njp94QwL9jTh): what Dedoctive can do, from hazard analysis to planning applications
+- [Tutorial videos](https://www.youtube.com/playlist?list=PLIqRgfm8ie6vtgXVbMGYLA4xRyeowNTYu) and the [written guide](Dedoctive%20Tutorials.pdf): how to build workflows yourself
 - [Dedoctive website](https://dedoctive.ai/)
 
 ## What you get
@@ -35,6 +36,9 @@ One Docker image with everything you need to design, test and use workflows on y
 - **Dedoctive UI**, where people use the workflows you publish.
 - **Dedoctive Deduction**, the server that runs them.
 - **Dedoctive-Creator**, a workflow that writes workflows from your description.
+- **Thirteen tutorials**, ready to open in Designer.
+
+This repository adds the setup files, the written guide and [sample files](Sample%20files) to try your workflows with.
 
 It runs in development mode, with these limits:
 
@@ -50,7 +54,7 @@ A licence key lifts these limits on the same installation and keeps your work. [
 ## Before you start
 
 - Install [Docker](https://docs.docker.com/get-started/get-docker/), and start it. On Windows or a Mac, that is Docker Desktop.
-- Have an API key from at least one model provider: [Anthropic](https://console.anthropic.com/), [OpenAI](https://platform.openai.com/), [Google Gemini](https://aistudio.google.com/) or [Mistral](https://console.mistral.ai/). The provider charges you for what your workflows use.
+- For workflows with AI steps, have an API key from at least one model provider: [Anthropic](https://console.anthropic.com/), [OpenAI](https://platform.openai.com/), [Google Gemini](https://aistudio.google.com/) or [Mistral](https://console.mistral.ai/). The provider charges you for what your workflows use.
 
 ## Start it
 
@@ -71,17 +75,53 @@ The steps are the same on Windows, Mac and Linux.
 
 If it doesn't start, `docker compose logs` says why.
 
+## Build a workflow with the assistant
+
+You describe the workflow in plain English, and the assistant writes it. You need an API key. This example takes about four to six minutes, and your provider charges about $1 for it.
+
+1. In Designer, choose **New workflow**, name it Expense-Claim-Check, and choose **Create**.
+2. Choose **Open Assistant**, then **Start conversation**, and paste this:
+
+   > The user enters their name and uploads a claim as a CSV or TSV file with the columns date, category and amount. Read the file tolerantly: commas, semicolons or tabs, column names in any case, currency signs and blank rows. A script totals the amounts per category and checks them against our rules: hotels up to £150.00 a night, meals up to £40.00 a day, rail and taxis are allowed, and anything else, such as a minibar, is never allowed. Each hotel row is one night. If everything passes, show an approval message with the totals. Otherwise show a table of what failed and why, then have an LLM write a short, friendly note to the user about what to change. If the file can't be read, list every problem row in one message.
+
+3. Check the answers in the form it shows, and send it.
+4. When the workflow appears, choose **Run test**, and upload each of the [sample claims](Sample%20files/Expense%20claim/Sample%20claims) in turn. The first should be approved, the second refused, and the third can't be read.
+
+You can edit the result by hand, or ask the assistant for changes. An AI writes the workflow, so check it before you rely on it.
+
+The other folders in [Sample files](Sample%20files) go with more prompts in the written guide. The expense policy, supplier assessment and contract prompts there need Dedoctive's knowledge model, which the Developer Edition doesn't include. All the companies and people in the files are fictional.
+
 ## Try the tutorials
 
-The guide is [Dedoctive Tutorials.pdf](Dedoctive%20Tutorials.pdf), and there are [videos](https://www.youtube.com/playlist?list=PLIqRgfm8ie6vtgXVbMGYLA4xRyeowNTYu). The finished workflows are in the `Workflows` folder. To add them all to Designer's library, run:
+These show you how to build each kind of step yourself.
 
-```
-docker compose exec -e DEDUCTION_PATH=../workflows dedoctive python -m installation.start run src.services.applicationStore publish
-```
+Follow them in the written guide, [Dedoctive Tutorials.pdf](Dedoctive%20Tutorials.pdf), or watch the videos:
 
-Then choose **Open from the library** in Designer. Tutorials 6 and 7.1 run other tutorials, so they need this step.
+| Tutorial | What it shows | Video |
+| --- | --- | --- |
+| 1 | Create and run a first workflow | [Watch](https://www.youtube.com/watch?v=flsTmaGJJzg&list=PLIqRgfm8ie6vtgXVbMGYLA4xRyeowNTYu) |
+| 2 | Ask for input with a form | [Watch](https://www.youtube.com/watch?v=K8aAWxwe0bI&list=PLIqRgfm8ie6vtgXVbMGYLA4xRyeowNTYu) |
+| 3 | AI agents that choose their own tools | [Watch](https://www.youtube.com/watch?v=BOhIJWSWYR4&list=PLIqRgfm8ie6vtgXVbMGYLA4xRyeowNTYu) |
+| 4 | Call a tool directly | [Watch](https://www.youtube.com/watch?v=mQsY5evcUN0&list=PLIqRgfm8ie6vtgXVbMGYLA4xRyeowNTYu) |
+| 5 | Sub-workflows in the same file | [Watch](https://www.youtube.com/watch?v=5mbfVOtq5jw&list=PLIqRgfm8ie6vtgXVbMGYLA4xRyeowNTYu) |
+| 6 | Run another workflow | [Watch](https://www.youtube.com/watch?v=ojEVZqS10FQ&list=PLIqRgfm8ie6vtgXVbMGYLA4xRyeowNTYu) |
+| 7 | Let an AI agent write forms and run workflows | [Watch](https://www.youtube.com/watch?v=iCvpL15Hllk&list=PLIqRgfm8ie6vtgXVbMGYLA4xRyeowNTYu) |
+| 8 | Fill in a form from a script | [Watch](https://www.youtube.com/watch?v=RH8EKG-zPrc&list=PLIqRgfm8ie6vtgXVbMGYLA4xRyeowNTYu) |
+| 9 | Rerun only what changed | [Watch](https://www.youtube.com/watch?v=xoM7-Npgano&list=PLIqRgfm8ie6vtgXVbMGYLA4xRyeowNTYu) |
+| 10 | Shared data and parallel paths | [Watch](https://www.youtube.com/watch?v=oqzOIFH0bxM&list=PLIqRgfm8ie6vtgXVbMGYLA4xRyeowNTYu) |
+| 11 | Use a public tool server | |
+| 12 | Call a tool and an AI agent at the same time | |
+| 13 | A trip planner: policy check, manager's approval, AI research and a review loop. It is called TripPlanner in the library | |
 
-To open one without adding it to the library, choose **Application folder** in Designer, then its folder in `Workflows`.
+The finished workflows are already in Designer's library: choose **Open from the library**, then a tutorial. Tutorials 3, 7, 12 and 13 have AI steps, so they need an API key. The others run without one.
+
+Some use other companies' services, so they need internet access and their results change:
+
+- **Tutorials 3, 4, 7 and 11** use DeepWiki, which is free.
+- **Tutorial 12** searches Google Maps, so it also needs a Google Maps key. Google's free [Maps Demo Key](https://developers.google.com/maps/demo-key) is meant for trying it. Add this line to `.env` and run `docker compose up -d --wait`: `SERVER_KEYS={'GOOGLE_MAPS_MCP_URL':'https://mapstools.googleapis.com/mcp?key=your-key'}`. Without the key, it stops with an error about `googleMaps` as it starts.
+- **Tutorial 13** searches for flights and hotels with Autonomad, and books nothing. Autonomad limits how often you can search for flights. If none are found, wait a minute, then reject the itinerary to search again.
+
+You can change a tutorial freely, as Designer saves your changes as your own draft.
 
 ## Your work
 
@@ -109,7 +149,7 @@ Work done before you set up sign-in belongs to the local user, not to you. Downl
 ## If you used the earlier Developer Edition
 
 - This version uses the same port, so stop the old one first: `docker stop dedoctive-developer-edition`.
-- Workflows you saved in the `Workflows` folder still work. Open them with **Application folder**.
+- Workflows you saved in the old `Workflows` folder still work. Keep that folder, and open them with **Application folder** in Designer. This version has no such folder, as its tutorials are in Designer's library.
 - Workflows you published are inside the old container. Before you remove it, start it again and save each one to a folder from its Designer.
 - Your old `.env` needs `ACCEPT_LICENSE=yes`. Remove `ROOT_USER` unless you set up sign-in.
 
