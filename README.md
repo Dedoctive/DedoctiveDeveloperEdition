@@ -123,6 +123,10 @@ Some use other companies' services, so they need internet access and their resul
 
 You can change a tutorial freely, as Designer saves your changes as your own draft.
 
+## Run a workflow from your own code
+
+Your own program can start a published workflow, answer its forms and use the result. [Sample code](Sample%20code) has a small Python and a JavaScript example that run Tutorial-2, with nothing to install and no API key. A third makes a workflow an agent in a program built with Google's Agent Development Kit.
+
 ## Your work
 
 - **Where it is kept:** drafts, published workflows and run history are in a Docker volume named `dedoctive-data`. They stay when you stop, update or remove the container. `docker volume rm dedoctive-data` deletes them for good, as does `docker compose down --volumes`.
